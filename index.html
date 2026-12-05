@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoupDesignedIt — The 24-Hour Brand Launch Playbook &amp; Custom Builds</title>
+  <meta name="description" content="How to Architect, Style, and Publish a High-Converting Website Without Agency Delays or Bloated Monthly Overhead. Published by SoupDesignedIt." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#000000',
+            carbon: '#08080A',
+            silver: {
+              bright: '#FFFFFF',
+              chrome: '#E2E4E9',
+              brushed: '#C0C4CC',
+              slate: '#9CA3AF',
+              dark: '#27272A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --black-pure: #000000;
+      --black-surface: #08080A;
+      --white-pure: #FFFFFF;
+      --silver-chrome: #E2E4E9;
+      --silver-brushed: #C0C4CC;
+      --silver-muted: #9CA3AF;
+      --chrome-grad: linear-gradient(135deg, #FFFFFF 0%, #E2E4E9 35%, #9CA3AF 68%, #FFFFFF 100%);
+    }
+
+    body {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Brushed Silver & Pure White Metallic Text */
+    .chrome-text {
+      background: var(--chrome-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: chromeSheen 9s linear infinite;
+    }
+
+    @keyframes chromeSheen {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Primary Crisp White & Metallic Silver CTA */
+    .btn-primary {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E2E4E9 55%, #C0C4CC 100%);
+      color: #000000;
+      font-weight: 700;
+      border: 1px solid #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+      transform: rotate(25deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.24), 0 10px 24px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-primary:hover::after {
+      left: 140%;
+    }
+
+    /* Monochrome Obsidian Glass Panel */
+    .glass-panel {
+      background: rgba(8, 8, 10, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 228, 233, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Elevated Silver-Trimmed Card */
+    .silver-border-glow {
+      position: relative;
+      background: linear-gradient(160deg, rgba(16, 16, 20, 0.96), rgba(0, 0, 0, 0.99));
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 0 44px rgba(255, 255, 255, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    /* ==========================================
+       SELF-CONTAINED CSS 3D HARDCOVER BOOK (SILVER, WHITE & PURE BLACK)
+       ========================================== */
+    .book-scene {
+      perspective: 1400px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .book-pivot {
+      width: 274px;
+      height: 386px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+      cursor: grab;
+    }
+
+    @media (min-width: 640px) {
+      .book-pivot {
+        width: 304px;
+        height: 428px;
+      }
+    }
+
+    .book-pivot:active {
+      cursor: grabbing;
+    }
+
+    .book-float {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: floatBook 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatBook {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .book-face {
+      position: absolute;
+      backface-visibility: visible;
+    }
+
+    /* Front Cover — Pure Obsidian Black with Brushed Silver & White Metallic Trim */
+    .book-front {
+      width: 100%;
+      height: 100%;
+      transform: translateZ(19px);
+      border-radius: 3px 12px 12px 3px;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.11) 0%, transparent 52%),
+        radial-gradient(circle at 76% 80%, rgba(192, 196, 204, 0.09) 0%, transparent 55%),
+        linear-gradient(155deg, #121215 0%, #060608 54%, #000000 100%);
+      border: 1px solid rgba(226, 228, 233, 0.45);
+      box-shadow:
+        inset 3px 0 8px rgba(255, 255, 255, 0.14),
+        inset -2px 0 6px rgba(0, 0, 0, 0.95),
+        0 28px 54px rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 20px 20px 26px;
+    }
+
+    /* Inner Silver Foil Frame */
+    .book-inner-frame {
+      position: absolute;
+      inset: 10px 10px 10px 18px;
+      border: 1px solid rgba(226, 228, 233, 0.28);
+      border-radius: 2px 8px 8px 2px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Chrome Light Sheen Sweep */
+    .book-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.08) 42%,
+        rgba(255, 255, 255, 0.32) 50%,
+        rgba(192, 196, 204, 0.1) 58%,
+        transparent 80%
+      );
+      transform: translateX(-100%);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .book-scene:hover .book-sheen {
+      transform: translateX(100%);
+    }
+
+    /* Hinge groove on front cover */
+    .book-hinge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 12px;
+      width: 2px;
+      background: linear-gradient(to right, rgba(0,0,0,0.98), rgba(226, 228, 233, 0.42), rgba(0,0,0,0.9));
+      z-index: 15;
+    }
+
+    /* Back Cover */
+    .book-back {
+      width: 100%;
+      height: 100%;
+      transform: rotateY(180deg) translateZ(19px);
+      border-radius: 12px 3px 3px 12px;
+      background: linear-gradient(145deg, #0A0A0D 0%, #000000 100%);
+      border: 1px solid rgba(226, 228, 233, 0.35);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Left Spine */
+    .book-spine {
+      width: 38px;
+      height: 100%;
+      left: 0;
+      top: 0;
+      transform-origin: left center;
+      transform: rotateY(-90deg) translateX(-19px);
+      background: linear-gradient(90deg, #030304 0%, #1C1C21 32%, #08080A 70%, #18181C 100%);
+      border-top: 1px solid rgba(226, 228, 233, 0.35);
+      border-bottom: 1px solid rgba(226, 228, 233, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .spine-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #E2E4E9;
+      text-transform: uppercase;
+    }
+
+    /* Crisp White & Silver Page Edges (Right, Top, Bottom) */
+    .book-pages-right {
+      width: 34px;
+      height: calc(100% - 10px);
+      top: 5px;
+      right: 2px;
+      transform-origin: right center;
+      transform: rotateY(90deg) translateX(17px);
+      background: repeating-linear-gradient(
+        90deg,
+        #FFFFFF 0px,
+        #9CA3AF 1px,
+        #E2E4E9 2px,
+        #71717A 3px
+      );
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .book-pages-top {
+      width: calc(100% - 8px);
+      height: 34px;
+      top: 2px;
+      left: 4px;
+      transform-origin: top center;
+      transform: rotateX(90deg) translateY(-17px);
+      background: repeating-linear-gradient(
+        0deg,
+        #FFFFFF 0px,
+        #9CA3AF 1px,
+        #E2E4E9 2px,
+        #71717A 3px
+      );
+    }
+
+    .book-pages-bottom {
+      width: calc(100% - 8px);
+      height: 34px;
+      bottom: 2px;
+      left: 4px;
+      transform-origin: bottom center;
+      transform: rotateX(-90deg) translateY(17px);
+      background: repeating-linear-gradient(
+        0deg,
+        #FFFFFF 0px,
+        #9CA3AF 1px,
+        #E2E4E9 2px,
+        #71717A 3px
+      );
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .cover-wireframe-spin {
+      animation: spinSlow 36s linear infinite;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+  <!-- Interactive Three.js Wireframe & Brushed Silver Particle Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+  <!-- Fallback Subtle Monochrome Grid When WebGL Is Unavailable -->
+  <div id="bg-fallback" class="fixed inset-0 -z-20 pointer-events-none opacity-25" style="background-image: radial-gradient(rgba(226, 228, 233, 0.18) 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+  <!-- Top Ambient Silver Spotlight Vignette -->
+  <div class="fixed inset-0 -z-10 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),rgba(192,196,204,0.03)_45%,transparent_72%)]"></div>
+
+  <!-- ==========================================
+       1. STICKY MONOCHROME GLASS NAVBAR
+       ========================================== -->
+  <header class="sticky top-0 z-40 border-b border-white/15 bg-black/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-white via-[#C0C4CC] to-[#52525B] p-[1px] shadow-[0_0_16px_rgba(255,255,255,0.18)]">
+          <div class="w-full h-full bg-black rounded-[7px] flex items-center justify-center font-display font-extrabold text-sm chrome-text">
+            S
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold tracking-wider text-sm sm:text-lg leading-none chrome-text">
+            SOUPDESIGNEDIT
+          </span>
+          <span class="font-mono text-[10px] text-[#9CA3AF] tracking-wider mt-0.5">Lou Diaz (Lu Soup) • @soupdesignedit</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#C0C4CC]">
+        <a href="#curriculum" class="hover:text-white transition-colors">Playbook Chapters</a>
+        <a href="#choose-speed" class="hover:text-white transition-colors">24H Build vs. DIY</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Action Buttons (Follow on Instagram + 24H Build + eBook) -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <a href="https://www.instagram.com/soupdesignedit/" target="_blank" rel="noopener noreferrer" aria-label="Follow SoupDesignedIt on Instagram" class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#E2E4E9] hover:text-white glass-panel hover:bg-white/10 border border-white/20 transition-all cursor-pointer">
+          <i class="fa-brands fa-instagram text-sm text-white"></i>
+          <span class="hidden md:inline">Follow on Instagram</span>
+        </a>
+
+        <a href="https://buy.stripe.com/dRm6oIcrjgWo0QP9Ce6Vq08" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#E2E4E9] hover:text-white glass-panel hover:bg-white/10 border border-white/25 transition-all items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-bolt text-white text-[11px]"></i>
+          <span>24H Build — $250</span>
+        </a>
+
+        <a href="https://buy.stripe.com/6oU6oIbnfcG8dDBeWy6Vq06" target="_blank" rel="noopener noreferrer" onclick="markCheckoutInitiated()" class="btn-primary px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-tight inline-flex items-center gap-2 cursor-pointer">
+          <span>Get eBook — $29</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       POST-PURCHASE INSTANT DOWNLOAD VAULT BANNER
+       ========================================== -->
+  <div id="downloadVaultBanner" class="hidden border-b border-white/25 bg-gradient-to-r from-[#09090B] via-[#141418] to-[#09090B] backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <div class="w-9 h-9 rounded-lg bg-white/10 border border-white/30 text-white flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-unlock-keyhole"></i>
+        </div>
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#E2E4E9] block">PAYMENT VERIFIED • INSTANT ACCESS UNLOCKED</span>
+          <p class="text-sm font-semibold text-white">Your copy of <span class="underline decoration-white/60">The 24-Hour Brand Launch</span> (<code class="font-mono text-xs text-[#E2E4E9]">24_hour_brand_launch_ebook.pdf</code>) is ready.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="24_hour_brand_launch_ebook.pdf" download="24_hour_brand_launch_ebook.pdf" target="_blank" rel="noopener noreferrer" onclick="triggerPdfDownload(event)" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span>Download PDF Now</span>
+        </a>
+        <button onclick="openModal('downloadVaultModal')" class="px-3.5 py-2.5 rounded-xl text-xs font-mono text-[#E2E4E9] hover:text-white bg-white/5 hover:bg-white/10 border border-white/20 cursor-pointer">
+          Open Vault
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. HERO SECTION (ABOVE-THE-FOLD BLUEPRINT)
+       ========================================== -->
+  <main>
+    <section class="relative pt-10 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Column: Copy & Primary CTAs (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-left">
+          <!-- Eyebrow Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-white/20">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <span class="font-mono text-[11px] sm:text-xs font-medium tracking-widest uppercase text-[#E2E4E9]">
+              INDEPENDENT BRAND LAUNCH PLAYBOOK • SOUPDESIGNEDIT
+            </span>
+          </div>
+
+          <!-- Bold Headline -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[62px] leading-[1.06] tracking-tight text-white">
+            The 24-Hour <br />
+            <span class="chrome-text">Brand Launch</span>
+          </h1>
+
+          <!-- Exact Playbook Subtitle & Core Premise -->
+          <div class="space-y-3 max-w-2xl">
+            <p class="text-lg sm:text-xl font-semibold text-white leading-snug">
+              How to Architect, Style, and Publish a High-Converting Website Without Agency Delays or Bloated Monthly Overhead
+            </p>
+            <p class="text-sm sm:text-base text-[#C0C4CC] leading-relaxed">
+              Speed and clarity win online. A customer landing on your page decides within three seconds whether your brand looks credible enough to trust with their credit card. This playbook strips away unnecessary complexity and gives you the exact architectural framework to take an idea from a blank screen to a live, payment-ready website in 24 hours.
+            </p>
+          </div>
+
+          <!-- Primary & Secondary Action Buttons + Follow on Instagram -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 pt-2">
+            <a href="https://buy.stripe.com/6oU6oIbnfcG8dDBeWy6Vq06" target="_blank" rel="noopener noreferrer" onclick="markCheckoutInitiated()" class="btn-primary px-7 py-4 rounded-xl text-base flex items-center justify-center gap-3 cursor-pointer">
+              <span>Get the eBook — $29</span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+
+            <a href="https://buy.stripe.com/dRm6oIcrjgWo0QP9Ce6Vq08" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-xl text-base font-semibold text-white glass-panel hover:bg-white/10 border border-white/30 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+              <i class="fa-solid fa-bolt text-white text-sm"></i>
+              <span>24-Hour Custom Build — $250</span>
+            </a>
+
+            <a href="https://www.instagram.com/soupdesignedit/" target="_blank" rel="noopener noreferrer" class="px-5 py-4 rounded-xl text-sm font-semibold text-[#E2E4E9] hover:text-white glass-panel hover:bg-white/10 border border-white/20 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+              <i class="fa-brands fa-instagram text-base text-white"></i>
+              <span>Follow on Instagram</span>
+            </a>
+          </div>
+
+          <!-- Trust Micro-Copy & Instant Vault Trigger -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-mono text-[#9CA3AF] pt-1">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-check text-white"></i> Instant PDF Access After Payment
+            </span>
+            <span class="hidden sm:inline text-zinc-600">•</span>
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-[#E2E4E9]"></i> $29 Credit Toward Custom 24H Build
+            </span>
+            <span class="hidden sm:inline text-zinc-600">•</span>
+            <button onclick="openModal('downloadVaultModal')" class="text-[#E2E4E9] hover:text-white underline underline-offset-4 cursor-pointer">
+              Purchased? Open Download Vault
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Self-Contained 3D Hardcover Book Showcase (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+          <!-- Ambient Silver & White Backlight -->
+          <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-white/10 to-[#C0C4CC]/10 blur-[90px] pointer-events-none"></div>
+
+          <!-- Floating Edition Badge -->
+          <div class="mb-5 z-10 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/20 backdrop-blur-md">
+            <span class="font-mono text-[11px] tracking-wider uppercase text-[#E2E4E9]">
+              DRAG OR HOVER 3D EDITION • $29.00
+            </span>
+          </div>
+
+          <!-- 3D Hardcover Book Container -->
+          <div id="bookScene" class="book-scene py-4 flex items-center justify-center">
+            <div id="bookPivot" class="book-pivot" style="transform: rotateX(8deg) rotateY(-24deg);">
+              <div id="bookFloat" class="book-float">
+
+                <!-- FRONT COVER (BRUSHED SILVER, WHITE & PURE OBSIDIAN BLACK) -->
+                <div class="book-face book-front">
+                  <div class="book-hinge"></div>
+                  <div class="book-inner-frame"></div>
+                  <div class="book-sheen"></div>
+
+                  <!-- Top Cover Header -->
+                  <div class="relative z-10 text-center space-y-1.5 pt-1">
+                    <span class="font-mono text-[8.5px] tracking-[0.22em] uppercase text-[#E2E4E9] block">
+                      INDEPENDENT BRAND LAUNCH PLAYBOOK
+                    </span>
+                    <div class="w-14 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent mx-auto"></div>
+                  </div>
+
+                  <!-- Center Brushed Silver & White Geometric 'S' Emblem & Book Title -->
+                  <div class="relative z-10 flex flex-col items-center text-center my-auto space-y-3">
+                    <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                      <svg viewBox="0 0 120 120" class="w-full h-full cover-wireframe-spin" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <linearGradient id="coverSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="50%" stop-color="#E2E4E9" />
+                            <stop offset="100%" stop-color="#9CA3AF" />
+                          </linearGradient>
+                        </defs>
+                        <circle cx="60" cy="60" r="52" stroke="url(#coverSilverGrad)" stroke-width="0.9" stroke-dasharray="3 3" />
+                        <circle cx="60" cy="60" r="41" stroke="url(#coverSilverGrad)" stroke-width="0.85" opacity="0.75" />
+                        <polygon points="60,12 102,36 102,84 60,108 18,84 18,36" stroke="url(#coverSilverGrad)" stroke-width="1.25" />
+                        <polygon points="60,24 91,42 91,78 60,96 29,78 29,42" stroke="url(#coverSilverGrad)" stroke-width="0.9" opacity="0.85" />
+                        <line x1="60" y1="12" x2="60" y2="108" stroke="url(#coverSilverGrad)" stroke-width="0.6" opacity="0.45" />
+                        <line x1="18" y1="36" x2="102" y2="84" stroke="url(#coverSilverGrad)" stroke-width="0.6" opacity="0.45" />
+                        <line x1="102" y1="36" x2="18" y2="84" stroke="url(#coverSilverGrad)" stroke-width="0.6" opacity="0.45" />
+                      </svg>
+                      <!-- Centered Metallic 'S' Monogram -->
+                      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="w-12 h-12 rounded-full bg-black/90 border border-white/35 flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.18)]">
+                          <span class="font-display font-extrabold text-2xl chrome-text leading-none">S</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Cover Main Title -->
+                    <div class="space-y-1.5 px-1">
+                      <h2 class="font-display font-extrabold text-xl sm:text-2xl leading-[1.12] tracking-tight text-white uppercase">
+                        The 24-Hour<br /><span class="chrome-text">Brand Launch</span>
+                      </h2>
+                      <p class="text-[9.5px] sm:text-[10.5px] text-[#C0C4CC] leading-snug font-sans max-w-[215px] mx-auto">
+                        How to Architect, Style, and Publish a High-Converting Website Without Agency Delays or Bloated Monthly Overhead
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Publisher Footer -->
+                  <div class="relative z-10 border-t border-white/15 pt-2.5 flex items-center justify-between">
+                    <span class="font-mono text-[8.5px] font-bold tracking-[0.16em] text-white uppercase">
+                      PUBLISHED BY SOUPDESIGNEDIT
+                    </span>
+                    <span class="font-mono text-[9px] text-[#E2E4E9] font-semibold">
+                      5 CHAPTERS
+                    </span>
+                  </div>
+                </div>
+
+                <!-- LEFT SPINE -->
+                <div class="book-face book-spine">
+                  <span class="spine-text">THE 24-HOUR BRAND LAUNCH • SOUPDESIGNEDIT</span>
+                </div>
+
+                <!-- PAGE EDGES (RIGHT, TOP, BOTTOM) -->
+                <div class="book-face book-pages-right"></div>
+                <div class="book-face book-pages-top"></div>
+                <div class="book-face book-pages-bottom"></div>
+
+                <!-- BACK COVER -->
+                <div class="book-face book-back">
+                  <div class="space-y-3">
+                    <span class="font-mono text-[10px] tracking-widest uppercase text-[#E2E4E9]">PLAYBOOK OVERVIEW</span>
+                    <h3 class="font-display font-bold text-lg text-white leading-snug">
+                      From Blank Screen to Live Storefront in 24 Hours.
+                    </h3>
+                    <p class="text-xs text-[#C0C4CC] leading-relaxed">
+                      Published by <strong class="text-white">SoupDesignedIt</strong> (Lou Diaz / Lu Soup). Covers The High-Converting Page Blueprint, The Zero-Overhead Launch Stack, Visual Hierarchy &amp; Mobile Polish, The 24-Hour Execution Schedule, Pre-Launch Quality Assurance Checklist, and Custom 3D Execution.
+                    </p>
+                  </div>
+                  <div class="border-t border-white/15 pt-3 flex items-center justify-between font-mono text-[10px] text-[#E2E4E9]">
+                    <span>SOUPDESIGNEDIT</span>
+                    <span>$29.00 USD</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Controls Bar -->
+          <div class="mt-5 z-10 flex items-center gap-2 p-1.5 rounded-xl glass-panel">
+            <button id="toggleSpinBtn" onclick="toggleAutoSpin()" class="px-3.5 py-2 rounded-lg text-xs font-mono font-medium text-[#E2E4E9] hover:text-white hover:bg-white/10 transition flex items-center gap-2 cursor-pointer">
+              <i id="spinIcon" class="fa-solid fa-rotate text-white"></i>
+              <span id="spinLabel">Auto-Spin</span>
+            </button>
+            <button onclick="setBookPreset(-24, 8)" class="px-3 py-2 rounded-lg text-xs font-mono text-[#9CA3AF] hover:text-white hover:bg-white/10 transition cursor-pointer" title="Front Angle">
+              Front
+            </button>
+            <button onclick="setBookPreset(28, 6)" class="px-3 py-2 rounded-lg text-xs font-mono text-[#9CA3AF] hover:text-white hover:bg-white/10 transition cursor-pointer" title="Spine Angle">
+              Spine
+            </button>
+            <button onclick="flipBookBack()" class="px-3 py-2 rounded-lg text-xs font-mono text-[#9CA3AF] hover:text-white hover:bg-white/10 transition cursor-pointer" title="Flip Front / Back">
+              Flip
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         INSTANT CREDIBILITY BAR (BLUEPRINT SECTION 02)
+         ========================================== -->
+    <section class="border-y border-white/15 bg-[#08080A]/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-4xl chrome-text">
+              &lt; <span class="metric-counter" data-target="24">0</span> HRS
+            </div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[#9CA3AF] mt-1.5">
+              Target Launch Window
+            </p>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-4xl chrome-text">
+              &lt; <span class="metric-counter" data-target="1">0</span> SEC
+            </div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[#9CA3AF] mt-1.5">
+              Edge-Hosted Page Load
+            </p>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-4xl chrome-text">
+              $<span class="metric-counter" data-target="0">0</span>/MO
+            </div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[#9CA3AF] mt-1.5">
+              Static Hosting Overhead
+            </p>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-4xl chrome-text">
+              <span class="metric-counter" data-target="3">0</span> SEC
+            </div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[#9CA3AF] mt-1.5">
+              Above-the-Fold Clarity Hook
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. INTERACTIVE 5-CHAPTER PLAYBOOK EXPLORER
+         ========================================== -->
+    <section id="curriculum" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-12 sm:mb-16">
+        <span class="font-mono text-xs tracking-widest uppercase text-[#E2E4E9] block mb-3">
+          // INDEPENDENT BRAND LAUNCH PLAYBOOK • 5 CHAPTERS + UPGRADE
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+          Inside the <span class="chrome-text">24-Hour Playbook</span>
+        </h2>
+        <p class="text-[#C0C4CC] mt-4 text-base sm:text-lg leading-relaxed">
+          Most new businesses stall before making their first dollar because they treat their website like a six-month museum project. Inspect every chapter and sprint block inside <strong class="text-white">The 24-Hour Brand Launch</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Chapter Selector Tabs (6 cols) -->
+        <div class="lg:col-span-6 space-y-3" id="chapterList"></div>
+
+        <!-- Right: Live Chapter Inspector & 24-Hour Execution Timeline (6 cols) -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 lg:sticky lg:top-28 space-y-6">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <span id="inspectorTag" class="font-mono text-xs uppercase tracking-widest text-[#E2E4E9]">
+              CHAPTER 01 • PAGE BLUEPRINT
+            </span>
+            <span class="px-2.5 py-1 rounded bg-white/10 border border-white/25 font-mono text-[11px] text-white">
+              $29.00 PLAYBOOK
+            </span>
+          </div>
+
+          <div>
+            <h3 id="inspectorTitle" class="font-display font-bold text-2xl sm:text-3xl text-white">
+              The High-Converting Page Blueprint
+            </h3>
+            <p id="inspectorDesc" class="text-[#C0C4CC] mt-3 text-sm sm:text-base leading-relaxed">
+              Amateur websites confuse visitors with cluttered navigation bars, vague slogans, and buried contact forms. High-converting websites follow a strict top-to-bottom psychological sequence that answers every buyer objection in order.
+            </p>
+          </div>
+
+          <!-- Key Takeaways -->
+          <div class="space-y-2.5">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] block">
+              Chapter Framework &amp; Execution Standards:
+            </span>
+            <ul id="inspectorBullets" class="space-y-2.5 text-sm text-[#E2E4E9]"></ul>
+          </div>
+
+          <!-- Dynamic Action Box (Shown on Closing Upgrade Tab) -->
+          <div id="inspectorActionBox" class="pt-1"></div>
+
+          <!-- Live 24-Hour Execution Schedule Progress Visualizer -->
+          <div class="pt-4 border-t border-white/15 space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#9CA3AF]">24-HOUR EXECUTION SCHEDULE</span>
+              <span id="timelineHourLabel" class="text-white font-bold">HOURS 01–04</span>
+            </div>
+            <div class="w-full h-3 bg-white/5 rounded-full overflow-hidden p-0.5 border border-white/15">
+              <div id="timelineBar" class="h-full rounded-full bg-gradient-to-r from-[#9CA3AF] via-[#E2E4E9] to-white transition-all duration-500" style="width: 20%;"></div>
+            </div>
+            <div class="grid grid-cols-5 text-[10px] font-mono text-[#9CA3AF] pt-1">
+              <span>HR 01</span>
+              <span class="text-center">HR 05</span>
+              <span class="text-center">HR 15</span>
+              <span class="text-center">HR 21</span>
+              <span class="text-right">HR 24</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. VISUAL OFFER GRID ("CHOOSE YOUR LAUNCH PATH")
+         ========================================== -->
+    <section id="choose-speed" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+        <span class="font-mono text-xs tracking-widest uppercase text-[#E2E4E9] block mb-3">
+          // FRICTION-FREE CHECKOUT • DIRECT STRIPE LINKS
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+          Choose Your <span class="chrome-text">Launch Path</span>
+        </h2>
+        <p class="text-[#C0C4CC] mt-4 text-base sm:text-lg">
+          Download the 5-chapter playbook for $29.00 and launch it yourself in 24 hours, or let SoupDesignedIt build and deploy your custom 3D website for $250.00.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
+
+        <!-- CARD 1: DIY EBOOK ($29.00) -->
+        <div class="glass-panel rounded-2xl p-7 sm:p-10 flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 border border-white/20 text-[#E2E4E9]">
+                5-CHAPTER DIGITAL PLAYBOOK
+              </span>
+              <span class="font-mono text-xs text-white">INSTANT PDF</span>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                The 24-Hour Brand Launch
+              </h3>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-4xl sm:text-5xl chrome-text">$29.00</span>
+                <span class="font-mono text-xs text-[#9CA3AF] uppercase">One-time payment</span>
+              </div>
+              <p class="text-[#C0C4CC] text-sm mt-3 leading-relaxed">
+                The complete independent brand launch playbook covering conversion architecture, zero-overhead hosting, mobile polish, the 24-hour sprint schedule, and pre-launch QA.
+              </p>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-[#E2E4E9] border-t border-white/15 pt-6">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-white mt-0.5"></i>
+                <span><strong class="text-white">Chapter 01:</strong> The High-Converting Page Blueprint (5-Section Psychological Sequence)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-white mt-0.5"></i>
+                <span><strong class="text-white">Chapter 02:</strong> The Zero-Overhead Launch Stack (Domain, Free Edge Hosting &amp; SSL, Payments)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-white mt-0.5"></i>
+                <span><strong class="text-white">Chapter 03:</strong> Visual Hierarchy &amp; Mobile Polish (75%+ In-App Mobile Browser Optimization)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-white mt-0.5"></i>
+                <span><strong class="text-white">Chapters 04 &amp; 05:</strong> 24-Hour Execution Schedule + Pre-Launch Quality Assurance Checklist</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-8 mt-8 border-t border-white/15 space-y-3">
+            <a href="https://buy.stripe.com/6oU6oIbnfcG8dDBeWy6Vq06" target="_blank" rel="noopener noreferrer" onclick="markCheckoutInitiated()" class="btn-primary w-full py-4 px-6 rounded-xl text-base flex items-center justify-center gap-2 cursor-pointer">
+              <span>Get the eBook — $29</span>
+              <i class="fa-solid fa-lock text-xs"></i>
+            </a>
+            <button onclick="openModal('downloadVaultModal')" class="w-full py-2.5 px-4 rounded-xl text-xs font-mono text-[#E2E4E9] hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 transition cursor-pointer">
+              Purchased? Open Download Vault
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 2: DONE-FOR-YOU 24-HOUR CUSTOM WEBSITE BUILD ($250.00) -->
+        <div class="silver-border-glow rounded-2xl p-7 sm:p-10 flex flex-col justify-between relative">
+          <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-white via-[#E2E4E9] to-[#C0C4CC] text-black font-mono font-bold text-[11px] uppercase tracking-wider shadow-lg">
+            DONE-FOR-YOU • &lt;24H DELIVERY
+          </div>
+
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-white/10 border border-white/30 text-white">
+                CUSTOM 3D EXECUTION • SOUPDESIGNEDIT
+              </span>
+              <span class="font-mono text-xs text-white flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                ACCEPTING BUILDS
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                24-Hour Custom Build
+              </h3>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-4xl sm:text-5xl chrome-text">$250.00</span>
+                <span class="font-mono text-xs text-[#E2E4E9] uppercase">Delivered Under 24 Hours</span>
+              </div>
+              <p class="text-[#C0C4CC] text-sm mt-3 leading-relaxed">
+                Want bespoke interactive 3D visuals, custom-coded animations, automated booking workflows, and agency-grade branding built and deployed for you in under 24 hours? Let SoupDesignedIt handle the entire build.
+              </p>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-white border-t border-white/15 pt-6">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-white mt-0.5"></i>
+                <span>Bespoke Interactive 3D Visuals &amp; Custom-Coded Animations</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-white mt-0.5"></i>
+                <span>Automated Booking Workflows &amp; Direct Stripe Payment Integration</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-white mt-0.5"></i>
+                <span>Agency-Grade Branding Built &amp; Deployed in Under 24 Hours</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-tag text-[#E2E4E9] mt-0.5"></i>
+                <span class="text-[#E2E4E9] font-medium">Apply the full $29.00 value of your eBook toward your custom 24-hour website launch</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-8 mt-8 border-t border-white/15 space-y-3">
+            <a href="https://buy.stripe.com/dRm6oIcrjgWo0QP9Ce6Vq08" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-4 px-6 rounded-xl text-base flex items-center justify-center gap-2 cursor-pointer">
+              <span>24-Hour Custom Build — $250</span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+            <button onclick="openModal('buildModal')" class="w-full py-2.5 px-4 rounded-xl text-xs font-mono text-[#E2E4E9] hover:text-white bg-white/5 hover:bg-white/10 border border-white/25 transition cursor-pointer">
+              Submit Project Brief Before Checkout
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. CREATOR SPOTLIGHT & INSTAGRAM COMMUNITY
+         ========================================== -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="glass-panel rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/25">
+        <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-white via-[#C0C4CC] to-[#52525B] p-[1.5px] shrink-0">
+            <div class="w-full h-full rounded-[14px] bg-black flex items-center justify-center text-white text-2xl">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+          </div>
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-[#E2E4E9] block">BEHIND THE BUILDS • @SOUPDESIGNEDIT</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">See Live 24-Hour Brand Launches on Instagram</h3>
+            <p class="text-xs sm:text-sm text-[#C0C4CC] mt-1">
+              Follow <strong class="text-white">@soupdesignedit</strong> for real-time 3D web builds, conversion breakdowns, and behind-the-scenes launches.
+            </p>
+          </div>
+        </div>
+
+        <a href="https://www.instagram.com/soupdesignedit/" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2.5 shrink-0 cursor-pointer">
+          <i class="fa-brands fa-instagram text-base"></i>
+          <span>Follow on Instagram</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. FREQUENTLY ASKED QUESTIONS
+         ========================================== -->
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="font-mono text-xs tracking-widest uppercase text-[#E2E4E9] block mb-2">
+          // QUESTIONS &amp; ANSWERS
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="glass-panel rounded-xl p-5 sm:p-6 group" open>
+          <summary class="font-bold text-base sm:text-lg text-white cursor-pointer list-none flex items-center justify-between">
+            <span>What is covered inside the $29.00 eBook?</span>
+            <i class="fa-solid fa-plus text-xs text-white group-open:rotate-45 transition-transform"></i>
+          </summary>
+          <p class="text-[#C0C4CC] text-sm sm:text-base mt-3 leading-relaxed">
+            <em>The 24-Hour Brand Launch</em> includes all 5 core chapters—<strong class="text-white">Chapter 01:</strong> The High-Converting Page Blueprint, <strong class="text-white">Chapter 02:</strong> The Zero-Overhead Launch Stack, <strong class="text-white">Chapter 03:</strong> Visual Hierarchy &amp; Mobile Polish, <strong class="text-white">Chapter 04:</strong> The 24-Hour Execution Schedule, and <strong class="text-white">Chapter 05:</strong> Pre-Launch Quality Assurance Checklist—plus the option to apply your $29.00 guide value toward a Done-For-You 24-hour custom build.
+          </p>
+        </details>
+
+        <details class="glass-panel rounded-xl p-5 sm:p-6 group">
+          <summary class="font-bold text-base sm:text-lg text-white cursor-pointer list-none flex items-center justify-between">
+            <span>How do I download my PDF after purchasing the eBook?</span>
+            <i class="fa-solid fa-plus text-xs text-white group-open:rotate-45 transition-transform"></i>
+          </summary>
+          <p class="text-[#C0C4CC] text-sm sm:text-base mt-3 leading-relaxed">
+            Immediately after completing your Stripe checkout, the Instant Download Vault unlocks automatically (via <code class="font-mono text-xs text-white">?purchased=true</code> or <code class="font-mono text-xs text-white">#download</code>) so you can view or download <code class="font-mono text-xs text-white">24_hour_brand_launch_ebook.pdf</code> right away.
+          </p>
+        </details>
+
+        <details class="glass-panel rounded-xl p-5 sm:p-6 group">
+          <summary class="font-bold text-base sm:text-lg text-white cursor-pointer list-none flex items-center justify-between">
+            <span>How does the Done-For-You 24-Hour Custom Website Build ($250) work?</span>
+            <i class="fa-solid fa-plus text-xs text-white group-open:rotate-45 transition-transform"></i>
+          </summary>
+          <p class="text-[#C0C4CC] text-sm sm:text-base mt-3 leading-relaxed">
+            SoupDesignedIt architects, designs, and deploys bespoke interactive 3D visuals, custom-coded animations, automated booking workflows, and agency-grade branding in under 24 hours. You can also apply the $29.00 value of your playbook toward your custom 24-hour website launch.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       7. CLEAN MONOCHROME FOOTER
+       ========================================== -->
+  <footer class="border-t border-white/15 bg-black py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-center md:text-left">
+        <span class="font-display font-extrabold tracking-wider text-base chrome-text">
+          SOUPDESIGNEDIT
+        </span>
+        <span class="hidden sm:inline text-zinc-600">•</span>
+        <span class="font-mono text-xs text-[#9CA3AF]">
+          © 2026 SoupDesignedIt. All Rights Reserved.
+        </span>
+        <span class="hidden sm:inline text-zinc-600">•</span>
+        <a href="https://buy.stripe.com/6oU6oIbnfcG8dDBeWy6Vq06" target="_blank" rel="noopener noreferrer" onclick="markCheckoutInitiated()" class="font-mono text-xs text-[#E2E4E9] hover:text-white underline underline-offset-4 cursor-pointer">
+          eBook ($29)
+        </a>
+        <span class="hidden sm:inline text-zinc-600">•</span>
+        <a href="https://buy.stripe.com/dRm6oIcrjgWo0QP9Ce6Vq08" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#E2E4E9] hover:text-white underline underline-offset-4 cursor-pointer">
+          24H Custom Build ($250)
+        </a>
+        <span class="hidden sm:inline text-zinc-600">•</span>
+        <button onclick="openModal('downloadVaultModal')" class="font-mono text-xs text-[#9CA3AF] hover:text-white underline underline-offset-4 cursor-pointer">
+          Download Vault
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="https://www.instagram.com/soupdesignedit/" target="_blank" rel="noopener noreferrer" aria-label="Follow SoupDesignedIt on Instagram" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-[#E2E4E9] hover:text-white glass-panel hover:bg-white/10 border border-white/20 transition-all cursor-pointer">
+          <i class="fa-brands fa-instagram text-sm text-white"></i>
+          <span>Follow on Instagram</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL 1: POST-PURCHASE INSTANT DOWNLOAD VAULT
+       ========================================== -->
+  <div id="downloadVaultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="silver-border-glow rounded-2xl max-w-md w-full p-6 sm:p-8 relative">
+      <button onclick="closeModal('downloadVaultModal')" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-[#9CA3AF] hover:text-white transition cursor-pointer" aria-label="Close vault modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Locked / Pre-Unlock View -->
+      <div id="vaultLockedView" class="space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/25 flex items-center justify-center text-white">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-[#9CA3AF] block">INSTANT DOWNLOAD VAULT</span>
+            <h3 class="font-display font-bold text-xl text-white">The 24-Hour Brand Launch</h3>
+          </div>
+        </div>
+
+        <p class="text-sm text-[#C0C4CC] leading-relaxed">
+          Purchase the playbook for <strong class="text-white">$29.00</strong> via Stripe to unlock <code class="text-white font-mono text-xs">24_hour_brand_launch_ebook.pdf</code> immediately upon return.
+        </p>
+
+        <div class="p-4 rounded-xl bg-white/5 border border-white/15 space-y-3">
+          <a href="https://buy.stripe.com/6oU6oIbnfcG8dDBeWy6Vq06" target="_blank" rel="noopener noreferrer" onclick="markCheckoutInitiated()" class="btn-primary w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span>Buy eBook on Stripe — $29</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+          <button onclick="confirmBuyerUnlock()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 text-xs font-mono text-[#E2E4E9] hover:text-white transition cursor-pointer">
+            Already Purchased? Unlock PDF Download
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlocked View -->
+      <div id="vaultUnlockedView" class="hidden space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/40 flex items-center justify-center text-white">
+            <i class="fa-solid fa-circle-check text-xl"></i>
+          </div>
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-[#E2E4E9] block">VAULT UNLOCKED</span>
+            <h3 class="font-display font-bold text-xl text-white">Instant PDF Access</h3>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-white/5 border border-white/15 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold text-white break-all">24_hour_brand_launch_ebook.pdf</span>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/15 text-white shrink-0">PDF</span>
+          </div>
+          <p class="text-xs text-[#9CA3AF]">
+            5 Chapters + Done-For-You 24H Upgrade • Published by SoupDesignedIt.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="24_hour_brand_launch_ebook.pdf" download="24_hour_brand_launch_ebook.pdf" onclick="triggerPdfDownload(event)" class="btn-primary py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-download"></i>
+            <span>Download PDF</span>
+          </a>
+          <a href="24_hour_brand_launch_ebook.pdf" target="_blank" rel="noopener noreferrer" onclick="triggerPdfDownload(event)" class="py-3.5 px-4 rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/25 flex items-center justify-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-eye"></i>
+            <span>View in Browser</span>
+          </a>
+        </div>
+
+        <p id="downloadStatusMsg" class="text-center font-mono text-[11px] text-[#9CA3AF]">
+          Direct file link: <code class="text-white">24_hour_brand_launch_ebook.pdf</code>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: FRICTION-FREE PROJECT BRIEF FOR 24H CUSTOM BUILD
+       ========================================== -->
+  <div id="buildModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="silver-border-glow rounded-2xl max-w-md w-full p-6 sm:p-8 relative">
+      <button onclick="closeModal('buildModal')" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-[#9CA3AF] hover:text-white transition cursor-pointer" aria-label="Close project brief modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="buildFormView" class="space-y-5">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#E2E4E9] block">DONE-FOR-YOU • 24-HOUR BUILD</span>
+          <h3 class="font-display font-bold text-2xl text-white mt-1">Project Brief &amp; Checkout</h3>
+          <p class="text-xs sm:text-sm text-[#9CA3AF] mt-1">
+            Share your brand details and project goals, then proceed directly to Stripe checkout ($250.00).
+          </p>
+        </div>
+
+        <form onsubmit="handleBuildIntake(event)" class="space-y-4">
+          <div>
+            <label for="brandName" class="block font-mono text-xs uppercase text-[#E2E4E9] mb-1.5">Brand Name</label>
+            <input id="brandName" type="text" required placeholder="e.g. SoupDesignedIt Studio" class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/20 text-white placeholder-zinc-500 focus:outline-none focus:border-white text-sm" />
+          </div>
+
+          <div>
+            <label for="clientEmail" class="block font-mono text-xs uppercase text-[#E2E4E9] mb-1.5">Email Address</label>
+            <input id="clientEmail" type="email" required placeholder="you@yourbrand.com" class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/20 text-white placeholder-zinc-500 focus:outline-none focus:border-white text-sm" />
+          </div>
+
+          <div>
+            <label for="projectNotes" class="block font-mono text-xs uppercase text-[#E2E4E9] mb-1.5">Project Notes</label>
+            <textarea id="projectNotes" rows="3" placeholder="Tell us what you are building, sections needed, payment or booking goals, and launch timeline..." class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/20 text-white placeholder-zinc-500 focus:outline-none focus:border-white text-sm"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span>Proceed to 24H Build Checkout ($250)</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
+        </form>
+
+        <div class="text-center pt-1">
+          <a href="https://buy.stripe.com/dRm6oIcrjgWo0QP9Ce6Vq08" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#9CA3AF] hover:text-white underline underline-offset-4">
+            Skip brief and go directly to Stripe checkout →
+          </a>
+        </div>
+      </div>
+
+      <!-- Brief Saved + Checkout Ready View -->
+      <div id="buildSuccessView" class="hidden text-center space-y-5 py-2">
+        <div class="w-14 h-14 rounded-full bg-white/10 border border-white/35 text-white flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="space-y-2">
+          <h3 class="font-display font-bold text-2xl text-white">Brief Saved — Ready for Checkout</h3>
+          <p id="buildConfirmText" class="text-sm text-[#C0C4CC] leading-relaxed"></p>
+        </div>
+        <a href="https://buy.stripe.com/dRm6oIcrjgWo0QP9Ce6Vq08" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+          <span>Open Stripe 24H Build Checkout ($250)</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+        <button onclick="resetBuildModal()" class="w-full py-2.5 rounded-xl text-xs font-mono text-[#9CA3AF] hover:text-white cursor-pointer">
+          Edit Brief or Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JAVASCRIPT: THREE.JS + 3D BOOK + CHAPTERS + STRIPE VAULT
+       ========================================== -->
+  <script>
+    const EBOOK_STRIPE_URL = "https://buy.stripe.com/6oU6oIbnfcG8dDBeWy6Vq06";
+    const CUSTOM_BUILD_STRIPE_URL = "https://buy.stripe.com/dRm6oIcrjgWo0QP9Ce6Vq08";
+    const EBOOK_FILENAME = "24_hour_brand_launch_ebook.pdf";
+
+    /* =========================================================================
+       1. THREE.JS SUBTLE INTERACTIVE WIREFRAME GRID & BRUSHED SILVER PARTICLE FIELD
+       ========================================================================= */
+    (function initThreeBackground() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      try {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 4, 18);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        // Brushed Silver Architectural Wireframe Grid
+        const planeGeo = new THREE.PlaneGeometry(70, 70, 36, 36);
+        const planeMat = new THREE.MeshBasicMaterial({
+          color: 0xe2e4e9,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.065
+        });
+        const gridMesh = new THREE.Mesh(planeGeo, planeMat);
+        gridMesh.rotation.x = -Math.PI / 2.35;
+        gridMesh.position.y = -5;
+        scene.add(gridMesh);
+
+        // Pure White & Silver Floating Dust Particles
+        const particleCount = 150;
+        const posArray = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount * 3; i += 3) {
+          posArray[i] = (Math.random() - 0.5) * 45;
+          posArray[i + 1] = (Math.random() - 0.5) * 25;
+          posArray[i + 2] = (Math.random() - 0.5) * 30;
+        }
+        const particlesGeo = new THREE.BufferGeometry();
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMat = new THREE.PointsMaterial({
+          size: 0.085,
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.35
+        });
+        const particleSystem = new THREE.Points(particlesGeo, particlesMat);
+        scene.add(particleSystem);
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let scrollY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+          scrollY = window.scrollY;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const basePositions = planeGeo.attributes.position.array.slice();
+        const clock = new THREE.Clock();
+
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          const pos = planeGeo.attributes.position.array;
+          for (let i = 0; i < pos.length; i += 3) {
+            const x = basePositions[i];
+            const y = basePositions[i + 1];
+            pos[i + 2] = Math.sin(x * 0.18 + t * 0.55) * 0.5 + Math.cos(y * 0.18 + t * 0.45) * 0.5;
+          }
+          planeGeo.attributes.position.needsUpdate = true;
+
+          camera.position.x += (mouseX * 1.8 - camera.position.x) * 0.04;
+          camera.position.y += (4 - mouseY * 1.1 - scrollY * 0.002 - camera.position.y) * 0.04;
+          camera.lookAt(0, -1, 0);
+
+          particleSystem.rotation.y = t * 0.025;
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      } catch (err) {
+        // Fallback monochrome dot grid remains visible automatically
+      }
+    })();
+
+    /* =========================================================================
+       2. INTERACTIVE 3D HARDCOVER BOOK TILT, DRAG-TO-ROTATE & PRESET CONTROLLER
+       ========================================================================= */
+    const bookScene = document.getElementById('bookScene');
+    const bookPivot = document.getElementById('bookPivot');
+    const spinLabel = document.getElementById('spinLabel');
+    const spinIcon = document.getElementById('spinIcon');
+
+    let rotX = 8;
+    let rotY = -24;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let autoSpin = false;
+    let showingBack = false;
+
+    function updateBookTransform() {
+      bookPivot.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    }
+
+    function setBookPreset(targetY, targetX) {
+      autoSpin = false;
+      showingBack = false;
+      updateSpinUI();
+      bookPivot.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+      rotY = targetY;
+      rotX = targetX;
+      updateBookTransform();
+      setTimeout(() => {
+        bookPivot.style.transition = 'transform 0.12s ease-out';
+      }, 560);
+    }
+
+    bookScene.addEventListener('mousemove', (e) => {
+      if (isDragging || autoSpin) return;
+      const rect = bookScene.getBoundingClientRect();
+      const normX = (e.clientX - rect.left) / rect.width - 0.5;
+      const normY = (e.clientY - rect.top) / rect.height - 0.5;
+      const baseAngleY = showingBack ? 180 : -22;
+      rotY = baseAngleY + normX * 42;
+      rotX = 6 - normY * 28;
+      updateBookTransform();
+    });
+
+    bookScene.addEventListener('mouseleave', () => {
+      if (isDragging || autoSpin) return;
+      rotX = 8;
+      rotY = showingBack ? 180 : -24;
+      updateBookTransform();
+    });
+
+    bookPivot.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      autoSpin = false;
+      updateSpinUI();
+      startX = e.clientX;
+      startY = e.clientY;
+      bookPivot.style.transition = 'none';
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      startX = e.clientX;
+      startY = e.clientY;
+      rotY += dx * 0.65;
+      rotX = Math.max(-45, Math.min(45, rotX - dy * 0.45));
+      updateBookTransform();
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      bookPivot.style.transition = 'transform 0.15s ease-out';
+    });
+
+    function toggleAutoSpin() {
+      autoSpin = !autoSpin;
+      updateSpinUI();
+    }
+
+    function updateSpinUI() {
+      if (autoSpin) {
+        spinLabel.textContent = 'Spinning';
+        spinIcon.classList.add('fa-spin');
+      } else {
+        spinLabel.textContent = 'Auto-Spin';
+        spinIcon.classList.remove('fa-spin');
+      }
+    }
+
+    function flipBookBack() {
+      autoSpin = false;
+      updateSpinUI();
+      showingBack = !showingBack;
+      bookPivot.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)';
+      rotX = 4;
+      rotY = showingBack ? 180 : -24;
+      updateBookTransform();
+      setTimeout(() => {
+        bookPivot.style.transition = 'transform 0.12s ease-out';
+      }, 660);
+    }
+
+    function spinLoop() {
+      if (autoSpin && !isDragging) {
+        rotY = (rotY + 0.75) % 360;
+        updateBookTransform();
+      }
+      requestAnimationFrame(spinLoop);
+    }
+    spinLoop();
+
+    /* =========================================================================
+       3. EXACT 5-CHAPTER PLAYBOOK EXPLORER + CLOSING UPGRADE
+       ========================================================================= */
+    const chapters = [
+      {
+        num: '01',
+        title: 'The High-Converting Page Blueprint',
+        subtitle: '5-Step Top-to-Bottom Psychological Sequence',
+        tag: 'CHAPTER 01 • PAGE BLUEPRINT',
+        hourLabel: 'HOURS 01–04',
+        progress: 20,
+        desc: 'Amateur websites confuse visitors with cluttered navigation bars, vague slogans, and buried contact forms. High-converting websites follow a strict top-to-bottom psychological sequence that answers every buyer objection in order.',
+        bullets: [
+          '1. Above-the-Fold Hero: Communicate what you sell, who it is for, and the primary outcome in under 3 seconds.',
+          '2. Instant Credibility Bar & 3. Visual Offer Grid: Eliminate skepticism immediately and present clear pricing tiers.',
+          '4. Process & Proof + 5. Friction-Free Checkout / Booking: Show 3 numbered steps and direct payment links with zero forced account creation.'
+        ],
+        ctaHtml: ''
+      },
+      {
+        num: '02',
+        title: 'The Zero-Overhead Launch Stack',
+        subtitle: 'Custom Domain, Free Edge Hosting, Direct Payments & Lead Capture',
+        tag: 'CHAPTER 02 • ZERO-OVERHEAD STACK',
+        hourLabel: 'HOURS 05–14',
+        progress: 40,
+        desc: 'You do not need expensive enterprise software to run a fast, reliable storefront or service site. Modern static hosting and lightweight cloud tools allow you to launch with near-zero recurring software costs while keeping page load speeds under one second.',
+        bullets: [
+          'Custom Domain Registration: Secure a clean .com domain matching your brand name with free WHOIS privacy and DNS control.',
+          'Edge Hosting & SSL Security: Deploy onto Netlify, Vercel, or GitHub Pages for automatic HTTPS certificates and global CDN at $0/mo.',
+          'Direct Payments & Instant Lead Capture: Accept Apple Pay, Google Pay, and credit cards via Stripe Payment Links or Gumroad, plus real-time email forms.'
+        ],
+        ctaHtml: ''
+      },
+      {
+        num: '03',
+        title: 'Visual Hierarchy & Mobile Polish',
+        subtitle: 'Typography Contrast & Thumb-Friendly Mobile Ergonomics',
+        tag: 'CHAPTER 03 • MOBILE POLISH',
+        hourLabel: 'HOURS 05–14',
+        progress: 60,
+        desc: 'Over 75% of social media traffic opens your website inside an in-app mobile browser. If your typography breaks, buttons overlap, or images take four seconds to appear, visitors will close the tab immediately.',
+        bullets: [
+          'Typography & Contrast Rules: Limit design to two complementary typefaces with deep obsidian or pure white backgrounds and crisp foreground type.',
+          'Thumb-Friendly Mobile Ergonomics: Give every interactive button generous padding and stack multi-column desktop grids into single vertical columns on mobile.',
+          'Zero Pinch-to-Zoom or Sideways Scrolling: Engineered for effortless one-handed mobile browsing and conversion.'
+        ],
+        ctaHtml: ''
+      },
+      {
+        num: '04',
+        title: 'The 24-Hour Execution Schedule',
+        subtitle: 'Four-Block Sprint from Blank Screen to Live DNS',
+        tag: 'CHAPTER 04 • EXECUTION SCHEDULE',
+        hourLabel: 'HOURS 15–20',
+        progress: 80,
+        desc: 'Follow this disciplined four-block sprint to complete your entire launch within a single day without getting trapped in endless design tweaks.',
+        bullets: [
+          'Hours 01–04 — Copywriting & Asset Prep: Write your headline, offer descriptions, and pricing tiers in plain text first; gather high-resolution visuals.',
+          'Hours 05–14 — Layout Assembly & Styling: Build sections in exact blueprint order, apply your palette, and test responsive viewports.',
+          'Hours 15–20 & Hours 21–24 — Connect live payment links, configure metadata/favicons, point DNS records, verify SSL, and run a live mobile test transaction.'
+        ],
+        ctaHtml: ''
+      },
+      {
+        num: '05',
+        title: 'Pre-Launch Quality Assurance Checklist',
+        subtitle: '4-Point Physical Smartphone Cellular Verification',
+        tag: 'CHAPTER 05 • PRE-LAUNCH QA',
+        hourLabel: 'HOURS 21–24',
+        progress: 92,
+        desc: 'Before sharing your link in your bio or running paid traffic, verify every item below on a physical smartphone over cellular data.',
+        bullets: [
+          '1. Zero Broken Links or Dead Buttons & 2. Verified Payment & Form Flow with accurate product titles and pricing.',
+          '3. Search & Social Preview Tags: Confirm sharp title, description, and preview thumbnail in iMessage, Instagram DMs, and search engines.',
+          '4. Fast First Paint: Compress oversized images so your hero section renders instantaneously without layout shifts.'
+        ],
+        ctaHtml: ''
+      },
+      {
+        num: 'DFY',
+        title: 'Want Custom 3D Interactions & Luxury Execution Done For You?',
+        subtitle: 'Bespoke 3D Visuals, Animations, Booking & Branding in Under 24 Hours',
+        tag: 'DONE-FOR-YOU UPGRADE • SOUPDESIGNEDIT',
+        hourLabel: 'UNDER 24 HOURS',
+        progress: 100,
+        desc: 'This playbook gives you the complete foundation to launch fast on your own. However, if you want bespoke interactive 3D visuals, custom-coded animations, automated booking workflows, and agency-grade branding built and deployed for you in under 24 hours—let SoupDesignedIt handle the entire build.',
+        bullets: [
+          'Bespoke interactive 3D visuals and custom-coded animations built to match your brand identity.',
+          'Automated booking workflows, direct Stripe checkout integration, and agency-grade branding.',
+          'Built and deployed in under 24 hours—apply the $29.00 value of this guide toward your custom launch.'
+        ],
+        ctaHtml: `
+          <a href="https://buy.stripe.com/dRm6oIcrjgWo0QP9Ce6Vq08" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-3.5 px-5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <span>24-Hour Custom Build — $250</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        `
+      }
+    ];
+
+    const chapterListEl = document.getElementById('chapterList');
+    const inspectorTag = document.getElementById('inspectorTag');
+    const inspectorTitle = document.getElementById('inspectorTitle');
+    const inspectorDesc = document.getElementById('inspectorDesc');
+    const inspectorBullets = document.getElementById('inspectorBullets');
+    const inspectorActionBox = document.getElementById('inspectorActionBox');
+    const timelineHourLabel = document.getElementById('timelineHourLabel');
+    const timelineBar = document.getElementById('timelineBar');
+
+    let activeChapterIndex = 0;
+
+    function renderChapterList() {
+      chapterListEl.innerHTML = chapters.map((ch, idx) => {
+        const isActive = idx === activeChapterIndex;
+        const badgeLabel = ch.num === 'DFY' ? 'UPGRADE' : `CH ${ch.num}`;
+        return `
+          <button
+            onclick="selectChapter(${idx})"
+            class="w-full text-left p-5 rounded-xl transition-all cursor-pointer border ${
+              isActive
+                ? 'silver-border-glow text-white'
+                : 'glass-panel border-white/15 text-[#C0C4CC] hover:border-white/35'
+            }"
+          >
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded ${
+                  isActive ? 'bg-white text-black' : 'bg-white/10 text-[#E2E4E9]'
+                }">
+                  ${badgeLabel}
+                </span>
+                <div>
+                  <h4 class="font-display font-bold text-base sm:text-lg ${isActive ? 'text-white' : 'text-[#E2E4E9]'}">
+                    ${ch.title}
+                  </h4>
+                  <p class="font-mono text-xs text-[#9CA3AF] mt-0.5">${ch.subtitle}</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-xs ${isActive ? 'text-white translate-x-0.5' : 'text-zinc-500'} transition-transform"></i>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(idx) {
+      activeChapterIndex = idx;
+      const ch = chapters[idx];
+      inspectorTag.textContent = ch.tag;
+      inspectorTitle.textContent = ch.title;
+      inspectorDesc.textContent = ch.desc;
+      timelineHourLabel.textContent = ch.hourLabel;
+      timelineBar.style.width = `${ch.progress}%`;
+      inspectorActionBox.innerHTML = ch.ctaHtml || '';
+
+      inspectorBullets.innerHTML = ch.bullets.map(item => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-check text-xs text-white mt-1"></i>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      renderChapterList();
+    }
+
+    selectChapter(0);
+
+    /* =========================================================================
+       4. ANIMATED METRIC COUNTERS ON SCROLL
+       ========================================================================= */
+    const counters = document.querySelectorAll('.metric-counter');
+    let countersAnimated = false;
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersAnimated) {
+          countersAnimated = true;
+          counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'), 10);
+            if (target === 0) {
+              counter.textContent = '0';
+              return;
+            }
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 30));
+            const timer = setInterval(() => {
+              current += step;
+              if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+              } else {
+                counter.textContent = current;
+              }
+            }, 30);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    counters.forEach(c => counterObserver.observe(c));
+
+    /* =========================================================================
+       5. POST-PURCHASE INSTANT DOWNLOAD VAULT & PROJECT BRIEF MODAL
+       ========================================================================= */
+    let isVaultUnlocked = false;
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      if (id === 'downloadVaultModal') {
+        syncVaultModalState();
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    ['downloadVaultModal', 'buildModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    function markCheckoutInitiated() {
+      try {
+        localStorage.setItem('sdi_ebook_checkout_started', 'true');
+      } catch (e) {}
+    }
+
+    function unlockDownloadVault(autoOpenModal = false) {
+      isVaultUnlocked = true;
+      try {
+        localStorage.setItem('sdi_ebook_unlocked', 'true');
+      } catch (e) {}
+
+      const banner = document.getElementById('downloadVaultBanner');
+      if (banner) banner.classList.remove('hidden');
+
+      syncVaultModalState();
+      if (autoOpenModal) {
+        openModal('downloadVaultModal');
+      }
+    }
+
+    function confirmBuyerUnlock() {
+      unlockDownloadVault(false);
+    }
+
+    function syncVaultModalState() {
+      const lockedView = document.getElementById('vaultLockedView');
+      const unlockedView = document.getElementById('vaultUnlockedView');
+      if (!lockedView || !unlockedView) return;
+
+      if (isVaultUnlocked) {
+        lockedView.classList.add('hidden');
+        unlockedView.classList.remove('hidden');
+      } else {
+        lockedView.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+      }
+    }
+
+    async function triggerPdfDownload() {
+      const statusEl = document.getElementById('downloadStatusMsg');
+      try {
+        const res = await fetch(EBOOK_FILENAME, { method: 'HEAD' });
+        if (res.ok) {
+          if (statusEl) {
+            statusEl.textContent = 'Downloading 24_hour_brand_launch_ebook.pdf...';
+          }
+          return;
+        }
+      } catch (err) {}
+
+      if (statusEl) {
+        statusEl.textContent = 'Opening 24_hour_brand_launch_ebook.pdf — place the PDF in the same folder as this page.';
+      }
+    }
+
+    (function checkPostPurchaseState() {
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      let savedUnlocked = false;
+      try {
+        savedUnlocked = localStorage.getItem('sdi_ebook_unlocked') === 'true';
+      } catch (e) {}
+
+      if (params.get('purchased') === 'true' || hash === '#download') {
+        unlockDownloadVault(true);
+      } else if (savedUnlocked) {
+        unlockDownloadVault(false);
+      }
+    })();
+
+    function handleBuildIntake(e) {
+      e.preventDefault();
+      const brandName = document.getElementById('brandName').value.trim();
+      const clientEmail = document.getElementById('clientEmail').value.trim();
+      const projectNotes = document.getElementById('projectNotes').value.trim();
+
+      try {
+        localStorage.setItem('sdi_project_brief', JSON.stringify({
+          brandName,
+          clientEmail,
+          projectNotes,
+          savedAt: new Date().toISOString()
+        }));
+      } catch (err) {}
+
+      document.getElementById('buildConfirmText').innerHTML =
+        `Brief saved for <strong class="text-white">${brandName}</strong> (<strong class="text-white">${clientEmail}</strong>). Proceed to Stripe checkout to complete your 24-hour custom website build order.`;
+      document.getElementById('buildFormView').classList.add('hidden');
+      document.getElementById('buildSuccessView').classList.remove('hidden');
+
+      window.open(CUSTOM_BUILD_STRIPE_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    function resetBuildModal() {
+      document.getElementById('buildFormView').classList.remove('hidden');
+      document.getElementById('buildSuccessView').classList.add('hidden');
+      closeModal('buildModal');
+    }
+  </script>
+</body>
+</html>
